@@ -1,0 +1,291 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import "../styles/footer.css";
+
+const metricas = [
+  { valor: '3 Especies', etiqueta: 'Perros, gatos y aves' },
+  { valor: 'S/ 0', etiqueta: 'Envío gratis en Lima' },
+  { valor: '100% Móvil', etiqueta: 'Compra rápida en segundos' },
+  { valor: 'Eco-Pack', etiqueta: 'Empaques sostenibles' }
+];
+
+const pilares = [
+  {
+    numero: '01',
+    titulo: 'Comodidad primero, risas después',
+    texto:
+      'Diseñamos y elegimos accesorios con telas ligeras, abrigo y elásticos suaves. Si tu mascota no está cómoda, el producto no entra al catálogo.'
+  },
+  {
+    numero: '02',
+    titulo: 'Al ritmo de internet',
+    texto:
+      'Nada de catálogos estáticos. Renovamos colecciones según cada temporada —Halloween, Navidad, verano y tendencias virales— para que siempre encuentres algo fresco.'
+  },
+  {
+    numero: '03',
+    titulo: 'Hecho para brillar en cámara',
+    texto:
+      'Pensado para dueños creativos y pet influencers que disfrutan compartir momentos auténticos y divertidos en TikTok e Instagram.'
+  }
+];
+
+const ods = [
+  {
+    codigo: 'ODS 8',
+    titulo: 'Economía creativa',
+    desc: 'Impulsamos el comercio digital y colaboramos con comunidades de amantes de las mascotas y creadores de contenido.'
+  },
+  {
+    codigo: 'ODS 9',
+    titulo: 'Innovación web ágil',
+    desc: 'Construimos una experiencia rápida y ligera enfocada en dispositivos móviles para comprar sin fricciones.'
+  },
+  {
+    codigo: 'ODS 12',
+    titulo: 'Consumo responsable',
+    desc: 'Trabajamos con stock controlado por temporada para evitar sobreproducción y priorizamos empaques sostenibles.'
+  }
+];
+
+const equipo = [
+  { nombre: 'Luz Reyes', rol: 'Product Owner', iniciales: 'LR' },
+  { nombre: 'Maritza Montes', rol: 'Scrum Master', iniciales: 'MM' },
+  { nombre: 'Kiara Rodas', rol: 'Diseño UX/UI', iniciales: 'KR' },
+  { nombre: 'Sebastian Cordova', rol: 'Frontend', iniciales: 'SC' },
+  { nombre: 'Ashley Hernandez', rol: 'Backend / BD', iniciales: 'AH' },
+  { nombre: 'Cesar Vazquez', rol: 'Backend / BD', iniciales: 'CV' },
+  { nombre: 'Eduardo Aparcana', rol: 'Team Scrum', iniciales: 'EA' },
+  { nombre: 'Angel Borja', rol: 'Team Scrum', iniciales: 'AB' }
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <header>
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <a href="/" class="logo">WTF PETS<span>?</span></a>
+        <nav class="nav-links">
+          <a href="#index">Catálogo</a>
+          <a href="#manifiesto">Manifiesto</a>
+          <a href="/informacion">Información</a>
+          <a href="/temporadas">Temporadas</a>
+        </nav>
+      </div>
+      <div class="actions">
+        <button id="auth-btn" class="btn-auth">👤 Ingresar</button>
+        <button id="cart-btn" class="btn-cart">
+          <span>🛒 Carrito</span>
+          <span id="cart-count" class="badge-cart">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+    <title>Sobre Nosotros | WTF PETS?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="about-page">
+      <!-- 1. HERO EDITORIAL -->
+      <section class="hero-section">
+        <div class="hero-inner">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span>MANIFIESTO · LIMA, PERÚ</span>
+          </div>
+
+          <h1>
+            Moda absurda.<br />
+            <span class="highlight">Bienestar serio.</span>
+          </h1>
+
+          <p class="lead">
+            <strong>WTF PETS?</strong> nació para celebrar el caos cotidiano de vivir con perros, gatos y aves.
+            Creamos una tienda ágil de accesorios y disfraces fuera de lo común: fotogénicos, cómodos y listos
+            para cada temporada o tendencia viral.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/" class="btn-orange">Explorar el catálogo</a>
+            <a href="#impacto" class="btn-ghost">Nuestro propósito</a>
+          </div>
+        </div>
+
+        <!-- Barra de métricas limpias -->
+        <div class="metrics-strip">
+          {metricas.map((m) => (
+            <div class="metric-item">
+              <span class="metric-value">{m.valor}</span>
+              <span class="metric-label">{m.etiqueta}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. BENTO GRID DE IDENTIDAD -->
+      <section class="bento-section">
+        <div class="section-head">
+          <span class="kicker">POR QUÉ EXISTIMOS</span>
+          <h2>Una tienda diseñada al ritmo de las redes y las mascotas</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tarjeta oscura principal (ocupa 2 columnas) -->
+          <article class="bento-card card-dark span-2">
+            <div class="card-glow"></div>
+            <span class="pill-dark">EL CAOS MULTIESPECIE</span>
+            <h3>Rompemos con los catálogos aburridos</h3>
+            <p>
+              Las tiendas tradicionales tardan meses en renovarse. En WTF PETS? adaptamos nuestra vitrina
+              a las fechas que realmente celebras —Halloween, Navidad, cumpleaños o el meme de la semana—
+              con precios accesibles y entrega sin complicaciones.
+            </p>
+            <div class="mini-tags">
+              <span>#Perros</span>
+              <span>#Michis</span>
+              <span>#AvesVIP</span>
+              <span>#Tendencias</span>
+            </div>
+          </article>
+
+          <!-- Tarjeta naranja vibrante -->
+          <article class="bento-card card-orange">
+            <div class="icon-badge light">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h3>Estilo + Abrigo real</h3>
+            <p>
+              No se trata solo de la foto: priorizamos materiales transpirables y ajustes suaves pensados
+              para el confort de tu mascota.
+            </p>
+          </article>
+
+          <!-- Tarjeta blanca limpia -->
+          <article class="bento-card card-light">
+            <div class="icon-badge orange">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Pagos sin fricción</h3>
+            <p>
+              Compra en menos de un minuto desde tu celular pagando con <strong>Yape QR</strong>,
+              <strong>tarjeta</strong> o <strong>efectivo</strong>, con envío gratuito en Lima.
+            </p>
+          </article>
+
+          <!-- Tarjeta crema/amarillo suave (ocupa 2 columnas) -->
+          <article class="bento-card card-warm span-2">
+            <div class="warm-layout">
+              <div>
+                <span class="pill-yellow">COMUNIDAD Y FERIAS</span>
+                <h3>De tu pantalla al mundo real</h3>
+                <p>
+                  Además de nuestra tienda online, participamos en ferias locales de emprendedores para que
+                  puedas ver las texturas, probar tallas y presumir a tu compañero en persona.
+                </p>
+              </div>
+              <div class="quote-chip">
+                <p>“Si saca una sonrisa al abrir el paquete, cumplimos nuestra misión.”</p>
+                <span>— Equipo WTF PETS?</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. PILARES NUMERADOS -->
+      <section class="pillars-section">
+        <div class="section-head">
+          <span class="kicker">NUESTRA FILOSOFÍA</span>
+          <h2>Tres reglas que nunca negociamos</h2>
+        </div>
+
+        <div class="pillars-grid">
+          {pilares.map((p) => (
+            <article class="pillar-card">
+              <span class="pillar-num">{p.numero}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4. IMPACTO Y SOSTENIBILIDAD (ODS) -->
+      <section id="impacto" class="ods-section">
+        <div class="ods-wrapper">
+          <div class="ods-header">
+            <span class="pill-yellow">PROPÓSITO RESPONSABLE</span>
+            <h2>Diversión con impacto positivo</h2>
+            <p>
+              Alineamos nuestra operación digital a prácticas responsables en tecnología, comunidad y manejo de inventario.
+            </p>
+          </div>
+
+          <div class="ods-grid">
+            {ods.map((item) => (
+              <article class="ods-card">
+                <span class="ods-code">{item.codigo}</span>
+                <h3>{item.titulo}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EQUIPO DETRÁS DEL PROYECTO (Opcional para exposición) -->
+      <section class="team-section">
+        <div class="section-head center">
+          <span class="kicker">QUIÉNES SOMOS</span>
+          <h2>Las personas detrás de WTF PETS?</h2>
+          <p class="sub-center">
+            Proyecto de innovación tecnológica desarrollado en Lima por estudiantes de Desarrollo de Sistemas de Información (IESTP Argentina).
+          </p>
+        </div>
+
+        <div class="team-grid">
+          {equipo.map((miembro) => (
+            <div class="member-card">
+              <div class="avatar">{miembro.iniciales}</div>
+              <div>
+                <h4>{miembro.nombre}</h4>
+                <span>{miembro.rol}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 6. CTA FINAL -->
+      <section class="cta-section">
+        <div class="cta-box">
+          <div class="cta-content">
+            <span class="pill-dark">¿LISTO PARA LA FOTO?</span>
+            <h2>Encuentra el próximo outfit icónico de tu mascota</h2>
+            <p>Explora el catálogo completo por especie o revisa nuestra guía de tallas antes de pedir.</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="/" class="btn-orange">Ir al Catálogo</a>
+            <a href="/ayuda" class="btn-outline-light">Guía y Envíos</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

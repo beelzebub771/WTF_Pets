@@ -1,0 +1,550 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import "../styles/temporadas.css";
+
+const coleccionesDestacadas = [
+  {
+    id: 'navidad',
+    etiqueta: 'EDICIÓN FESTIVA · DICIEMBRE',
+    titulo: 'Navidad Caótica',
+    subtitulo: 'Abrigo suave, espíritu navideño y fotos dignas de postal familiar.',
+    descripcion:
+      'Suéteres ligeros, gorros con elástico cómodo y corbatines temáticos para perros, gatos y aves. Pensados para la cena de Nochebuena sin incomodar a tu mascota.',
+    destacados: ['Telas abrigadoras y suaves', 'Ajuste cómodo sin apretar', 'Ideal para fotos navideñas'],
+    rangoPrecio: 'Desde S/ 18.00',
+    imagen: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80',
+    alt: 'Mascota usando gorro y suéter navideño de WTF PETS',
+    tema: 'navidad'
+  },
+  {
+    id: 'verano',
+    etiqueta: 'SOL Y PLAYA · VERANO PERÚ',
+    titulo: 'Verano & Flow',
+    subtitulo: 'Frescura, protección ligera y toda la actitud para paseos bajo el sol.',
+    descripcion:
+      'Lentes fotogénicos, bandanas frescas, viseras y prendas transpirables para que tu compañero disfrute el parque o la playa con estilo y sin calor.',
+    destacados: ['Materiales ultra ligeros', 'Cero sobrecalentamiento', 'Look playero para Reels'],
+    rangoPrecio: 'Desde S/ 15.00',
+    imagen: 'https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=900&q=80',
+    alt: 'Perro con lentes de sol y pañoleta veraniega',
+    tema: 'verano'
+  }
+];
+
+const ocasiones = [
+  {
+    titulo: 'Cumpleaños Pet',
+    etiqueta: 'CELEBRACIÓN',
+    descripcion: 'Coronas suaves, corbatines brillantes y bandanas de "Hoy mando yo" para soplar la velita.',
+    precio: 'S/ 22 – S/ 45',
+    especie: 'Perros y Gatos',
+    imagen: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+    tema: 'ocasiones'
+  },
+  {
+    titulo: 'Memes & Trends',
+    etiqueta: 'VIRAL TIKTOK',
+    descripcion: 'Gafas de jefe, sombreros graciosos y disfraces exprés inspirados en el meme del momento.',
+    precio: 'S/ 12 – S/ 35',
+    especie: 'Multiespecie',
+    imagen: 'https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80',
+    tema: 'ocasiones'
+  },
+  {
+    titulo: 'Paseo & Abrigo Diario',
+    etiqueta: 'TODO EL AÑO',
+    descripcion: 'Prendas cómodas para las tardes frescas de Lima que combinan abrigo real con personalidad.',
+    precio: 'S/ 25 – S/ 65',
+    especie: 'Perros y Gatos',
+    imagen: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80',
+    tema: 'ocasiones'
+  },
+  {
+    titulo: 'Especial Aves VIP',
+    etiqueta: 'DETALLES LIGEROS',
+    descripcion: 'Accesorios ultralivianos y seguros pensados para sesiones cortas de fotos con periquitos y loros.',
+    precio: 'S/ 15 – S/ 28',
+    especie: 'Aves',
+    imagen: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+    tema: 'ocasiones'
+  }
+];
+
+const lookbook = [
+  {
+    nombre: 'Gorro Santa Michi',
+    temporada: 'navidad',
+    temporadaLabel: 'Navidad',
+    especie: 'Gatos y Perros S',
+    precio: 'S/ 19.90',
+    detalle: 'Felpa suave con elástico regulable que no molesta las orejas.',
+    imagen: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Suéter Reno Abrigador',
+    temporada: 'navidad',
+    temporadaLabel: 'Navidad',
+    especie: 'Perros',
+    precio: 'S/ 38.00',
+    detalle: 'Tejido cómodo ideal para noches frescas y fotos junto al árbol.',
+    imagen: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Corbatín Festivo VIP',
+    temporada: 'navidad',
+    temporadaLabel: 'Navidad',
+    especie: 'Perros, Gatos y Aves',
+    precio: 'S/ 15.00',
+    detalle: 'Toque elegante en segundos para mascotas que no aman los disfraces completos.',
+    imagen: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Gafas de Jefe Playero',
+    temporada: 'verano',
+    temporadaLabel: 'Verano',
+    especie: 'Perros y Gatos',
+    precio: 'S/ 16.50',
+    detalle: 'Marco ligero y súper fotogénico para paseos soleados y videos en TikTok.',
+    imagen: 'https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Bandana Tropical Fresca',
+    temporada: 'verano',
+    temporadaLabel: 'Verano',
+    especie: 'Perros y Gatos',
+    precio: 'S/ 18.00',
+    detalle: 'Algodón transpirable con estampado veraniego fácil de lavar.',
+    imagen: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Visera Sol & Parque',
+    temporada: 'verano',
+    temporadaLabel: 'Verano',
+    especie: 'Perros',
+    precio: 'S/ 26.00',
+    detalle: 'Espacio cómodo para las orejas y sombra ligera en caminatas de verano.',
+    imagen: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Kit Corona Cumpleañera',
+    temporada: 'ocasiones',
+    temporadaLabel: 'Toda Ocasión',
+    especie: 'Perros y Gatos',
+    precio: 'S/ 24.00',
+    detalle: 'Corona acolchada + pañoleta festiva para celebrar su día sin incomodidad.',
+    imagen: 'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Tiburón de Sofá',
+    temporada: 'ocasiones',
+    temporadaLabel: 'Toda Ocasión',
+    especie: 'Perros y Gatos',
+    precio: 'S/ 25.00',
+    detalle: 'Nuestro clásico viral para siestas épicas y risas garantizadas cualquier mes.',
+    imagen: 'https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    nombre: 'Loro Pirata VIP',
+    temporada: 'ocasiones',
+    temporadaLabel: 'Toda Ocasión',
+    especie: 'Aves',
+    precio: 'S/ 18.00',
+    detalle: 'Diseño ultraligero para fotos inolvidables bajo supervisión.',
+    imagen: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80'
+  }
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <header>
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <a href="/" class="logo">WTF PETS<span>?</span></a>
+        <nav class="nav-links">
+          <a href="#catalogo">Catálogo</a>
+          <a href="#manifiesto">Manifiesto</a>
+          <a href="/informacion">Información</a>
+          <a href="/temporadas">Temporadas</a>
+        </nav>
+      </div>
+      <div class="actions">
+        <button id="auth-btn" class="btn-auth">👤 Ingresar</button>
+        <button id="cart-btn" class="btn-cart">
+          <span>🛒 Carrito</span>
+          <span id="cart-count" class="badge-cart">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  </head>
+  <body>
+    <main class="seasons-page">
+      <!-- 1. HERO + CUENTA REGRESIVA DINÁMICA -->
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span>COLECCIONES ESTACIONALES · WTF PETS?</span>
+          </div>
+          <h1>
+            Un look para cada<br />
+            <span class="highlight">temporada y locura.</span>
+          </h1>
+          <p class="lead">
+            Renovamos nuestro estilo al ritmo del calendario y de internet: desde
+            <strong>Navidad</strong> y <strong>Verano</strong> hasta cumpleaños, paseos diarios y
+            memes virales. Siempre cómodos, fotogénicos y con envío gratis en Lima.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#lookbook" class="btn-orange">Explorar looks</a>
+            <a href="#ocasiones" class="btn-ghost">Ver toda ocasión</a>
+          </div>
+        </div>
+
+        <!-- Tarjeta oscura con cuenta regresiva automática -->
+        <aside class="countdown-card">
+          <div class="card-glow"></div>
+          <span class="pill-dark" id="campaign-badge">PRÓXIMA FECHA ESPECIAL</span>
+          <h2 id="campaign-title">Especial Navidad & Verano</h2>
+          <p id="campaign-desc">
+            Asegura el outfit de tu mascota antes de que vuele el stock de temporada.
+          </p>
+
+          <div class="timer-grid" aria-live="polite">
+            <div class="timer-box">
+              <strong id="cd-days">00</strong>
+              <span>Días</span>
+            </div>
+            <div class="timer-box">
+              <strong id="cd-hours">00</strong>
+              <span>Horas</span>
+            </div>
+            <div class="timer-box">
+              <strong id="cd-mins">00</strong>
+              <span>Min</span>
+            </div>
+            <div class="timer-box">
+              <strong id="cd-secs">00</strong>
+              <span>Seg</span>
+            </div>
+          </div>
+
+          <a href="/" class="countdown-link">Ir al catálogo completo →</a>
+        </aside>
+      </section>
+
+      <!-- 2. DOS GRANDES TEMPORADAS: NAVIDAD & VERANO -->
+      <section class="spotlight-section">
+        <div class="section-head">
+          <span class="kicker">DESTACADOS DE TEMPORADA</span>
+          <h2>Navidad y Verano: dos formas de robar cámara</h2>
+          <p class="sub-text">
+            Diseñados para combinar estilo con el clima y el bienestar de perros, gatos y aves.
+          </p>
+        </div>
+
+        <div class="spotlight-stack">
+          {coleccionesDestacadas.map((col, idx) => (
+            <article class={`spotlight-card theme-${col.tema} ${idx % 2 === 1 ? 'reverse' : ''}`}>
+              <div class="spotlight-media">
+                <div class={`media-fallback bg-${col.tema}`}>
+                  {col.tema === 'navidad' ? (
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M12 2L15 8H9L12 2Z" />
+                      <path d="M12 6L17 13H7L12 6Z" />
+                      <path d="M12 11L19 19H5L12 11Z" />
+                      <path d="M12 19V22" />
+                    </svg>
+                  ) : (
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                  )}
+                  <span>{col.titulo}</span>
+                </div>
+                <img
+                  src={col.imagen}
+                  alt={col.alt}
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span class="media-price">{col.rangoPrecio}</span>
+              </div>
+
+              <div class="spotlight-body">
+                <span class={`season-tag tag-${col.tema}`}>{col.etiqueta}</span>
+                <h3>{col.titulo}</h3>
+                <p class="spotlight-sub">{col.subtitulo}</p>
+                <p class="spotlight-desc">{col.descripcion}</p>
+
+                <ul class="check-list">
+                  {col.destacados.map((punto) => (
+                    <li>
+                      <span class="check-dot">✓</span>
+                      <span>{punto}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="spotlight-actions">
+                  <a href="/" class="btn-orange">Ver productos en catálogo</a>
+                  <button type="button" class="btn-link" data-jump-filter={col.id}>
+                    Filtrar ideas de {col.id === 'navidad' ? 'Navidad' : 'Verano'} ↓
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. PARA TODA OCASIÓN (BENTO GRID) -->
+      <section id="ocasiones" class="occasions-section">
+        <div class="section-head">
+          <span class="kicker">TODO EL AÑO</span>
+          <h2>Para toda ocasión (y cualquier excusa para tomar fotos)</h2>
+          <p class="sub-text">
+            No necesitas esperar a una festividad para engreír a tu mascota con algo único y accesible.
+          </p>
+        </div>
+
+        <div class="occasions-grid">
+          {ocasiones.map((item) => (
+            <article class="occasion-card">
+              <div class="occasion-thumb">
+                <div class="media-fallback bg-ocasiones">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z" />
+                  </svg>
+                  <span>{item.titulo}</span>
+                </div>
+                <img
+                  src={item.imagen}
+                  alt={item.titulo}
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span class="thumb-badge">{item.etiqueta}</span>
+              </div>
+
+              <div class="occasion-content">
+                <div class="occasion-meta">
+                  <span class="species-pill">{item.especie}</span>
+                  <strong class="price-text">{item.precio}</strong>
+                </div>
+                <h3>{item.titulo}</h3>
+                <p>{item.descripcion}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4. LOOKBOOK INTERACTIVO CON FILTROS -->
+      <section id="lookbook" class="lookbook-section">
+        <div class="lookbook-top">
+          <div class="section-head no-margin">
+            <span class="kicker">INSPIRACIÓN DE COMPRA</span>
+            <h2>Explora por temporada</h2>
+          </div>
+
+          <!-- Píldoras interactivas (estilo catálogo WTF PETS?) -->
+          <div class="filter-bar" role="tablist" aria-label="Filtrar ideas por temporada">
+            <button type="button" class="pill active" data-filter="todos">Todas</button>
+            <button type="button" class="pill" data-filter="navidad">Navidad</button>
+            <button type="button" class="pill" data-filter="verano">Verano</button>
+            <button type="button" class="pill" data-filter="ocasiones">Toda Ocasión</button>
+          </div>
+        </div>
+
+        <p class="filter-count" id="filter-count">Mostrando 9 ideas destacadas</p>
+
+        <div class="lookbook-grid" id="lookbook-grid">
+          {lookbook.map((item) => (
+            <article class="look-card" data-season={item.temporada}>
+              <div class="look-img-wrap">
+                <div class={`media-fallback bg-${item.temporada}`}>
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="3" width="18" height="18" rx="4" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                  <span>{item.temporadaLabel}</span>
+                </div>
+                <img
+                  src={item.imagen}
+                  alt={item.nombre}
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <span class={`look-badge badge-${item.temporada}`}>{item.temporadaLabel}</span>
+              </div>
+
+              <div class="look-body">
+                <span class="look-species">{item.especie}</span>
+                <h3>{item.nombre}</h3>
+                <p>{item.detalle}</p>
+                <div class="look-footer">
+                  <span class="look-price">{item.precio}</span>
+                  <a href="/" class="look-cta">Ver en tienda</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. FRANJA DE CONFIANZA Y CTA FINAL -->
+      <section class="trust-banner">
+        <div class="trust-items">
+          <div class="trust-pill">
+            <strong>Envío gratis en Lima</strong>
+            <span>Ingresa tu distrito en el checkout</span>
+          </div>
+          <div class="trust-pill">
+            <strong>Pagos rápidos</strong>
+            <span>Yape QR, tarjeta o efectivo</span>
+          </div>
+          <div class="trust-pill">
+            <strong>Comodidad primero</strong>
+            <span>Prendas suaves y supervisión siempre</span>
+          </div>
+        </div>
+
+        <div class="final-cta">
+          <div>
+            <h2>¿No sabes qué talla elegir para la temporada?</h2>
+            <p>Revisa nuestra guía rápida de medidas o salta directo al catálogo para armar tu carrito.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="/" class="btn-orange">Ir al Catálogo</a>
+            <a href="/informacion" class="btn-outline-light">Conócenos</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LÓGICA CLIENT-SIDE: FILTROS Y CUENTA REGRESIVA -->
+    <script>
+      const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+      const jumpButtons = document.querySelectorAll<HTMLButtonElement>('[data-jump-filter]');
+      const cards = document.querySelectorAll<HTMLElement>('.look-card');
+      const countEl = document.getElementById('filter-count');
+
+      function applyFilter(selected: string) {
+        let visible = 0;
+
+        filterButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === selected);
+        });
+
+        cards.forEach((card) => {
+          const match = selected === 'todos' || card.dataset.season === selected;
+          card.hidden = !match;
+          if (match) visible++;
+        });
+
+        if (countEl) {
+          const label =
+            selected === 'todos'
+              ? 'ideas destacadas'
+              : selected === 'navidad'
+              ? 'ideas de Navidad'
+              : selected === 'verano'
+              ? 'ideas de Verano'
+              : 'ideas para Toda Ocasión';
+          countEl.textContent = `Mostrando ${visible} ${label}`;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.filter || 'todos');
+        });
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.jumpFilter || 'todos';
+          applyFilter(target);
+          document.getElementById('lookbook')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function getNextCampaign() {
+        const now = new Date();
+        const year = now.getFullYear();
+
+        const eventos = [
+          {
+            badge: 'TEMPORADA ACTIVA · VERANO',
+            title: 'Especial Verano & Sol',
+            desc: 'Prepárate para los paseos soleados con gafas, bandanas frescas y looks playeros.',
+            date: new Date(year, 0, 15, 23, 59, 59) // 15 enero
+          },
+          {
+            badge: 'PRÓXIMA CAMPAÑA · AMOR PET',
+            title: 'Especial San Valentín',
+            desc: 'Corbatines, pañoletas y accesorios tiernos para tu compañero favorito.',
+            date: new Date(year, 1, 14, 23, 59, 59) // 14 febrero
+          },
+          {
+            badge: 'PRÓXIMA CAMPAÑA · HALLOWEEN',
+            title: 'Especial Halloween Caótico',
+            desc: 'Disfraces virales y capas divertidas antes de que se agoten.',
+            date: new Date(year, 9, 31, 23, 59, 59) // 31 octubre
+          },
+          {
+            badge: 'CAMPAÑA FESTIVA · NAVIDAD',
+            title: 'Especial Navidad Caótica',
+            desc: 'Últimos días para asegurar su gorro, suéter o corbatín navideño.',
+            date: new Date(year, 11, 25, 23, 59, 59) // 25 diciembre
+          },
+          {
+            badge: 'PRÓXIMA TEMPORADA · VERANO',
+            title: 'Temporada Verano & Playa',
+            desc: 'Llega el calor a Lima: renueva su look con accesorios ligeros y fotogénicos.',
+            date: new Date(year + 1, 0, 15, 23, 59, 59)
+          }
+        ];
+
+        return eventos.find((ev) => ev.date.getTime() > now.getTime()) || eventos[eventos.length - 1];
+      }
+
+      const activeCampaign = getNextCampaign();
+      const badgeEl = document.getElementById('campaign-badge');
+      const titleEl = document.getElementById('campaign-title');
+      const descEl = document.getElementById('campaign-desc');
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+
+      if (badgeEl) badgeEl.textContent = activeCampaign.badge;
+      if (titleEl) titleEl.textContent = activeCampaign.title;
+      if (descEl) descEl.textContent = activeCampaign.desc;
+
+      function updateTimer() {
+        const diff = Math.max(0, activeCampaign.date.getTime() - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    </script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 
-/*
+
 *{ box-sizing: border-box; margin: 0; padding: 0; }
     body { 
       font-family: system-ui, -apple-system, sans-serif; 
@@ -192,7 +192,7 @@
   color: #71717a;
   font-size: 0.75rem;
 }
-*/
+
 
 * { 
   box-sizing: border-box; 
@@ -595,9 +595,7 @@ button[class*="agregar"]:hover,
   background: #e05e00; 
 }
 
-/* ==========================================
-   ANIMACIONES Y FOTOS FLOTANTES
-   ========================================== */
+
 
 .foto-hover {
   opacity: 0;
